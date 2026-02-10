@@ -1,0 +1,166 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Para ti 💌</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #ff758c, #ff7eb3);
+      font-family: 'Arial', sans-serif;
+    }
+
+
+    .envelope {
+      width: 220px;
+      height: 140px;
+      background: #fff;
+      position: relative;
+      cursor: pointer;
+      border-radius: 5px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+      transition: transform 0.3s;
+    }
+
+
+    .envelope:hover {
+      transform: scale(1.05);
+    }
+
+
+    .envelope::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 0;
+      height: 0;
+      border-left: 110px solid transparent;
+      border-right: 110px solid transparent;
+      border-top: 70px solid #ffb6c1;
+    }
+
+
+    .letter {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      width: 200px;
+      height: 120px;
+      background: #fff;
+      border-radius: 5px;
+      padding: 15px;
+      box-sizing: border-box;
+      text-align: center;
+      font-size: 17px;
+      line-height: 1.6;
+      transform: translateY(100%);
+      opacity: 0;
+      transition: all 0.8s ease;
+    }
+
+
+    .open .letter {
+      transform: translateY(-20px);
+      opacity: 1;
+    }
+
+
+    .message {
+      display: none;
+    }
+
+
+    .open + .message {
+      display: block;
+      position: absolute;
+      bottom: -60px;
+      color: white;
+      font-size: 14px;
+      text-align: center;
+      width: 100%;
+    }
+      .video-box {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      width: 280px;
+      height: 158px;
+      background: #000;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+      display: none;
+      z-index: 999;
+    }
+    .video-box iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+    .open-video { display: block; }
+      
+  </style>
+</head>
+<body>
+
+
+  <audio id="music" src="tu-cancion.mp3" preload="auto"></audio>
+
+
+  <script>
+    function toggleEnvelope(el){
+      el.classList.toggle('open');
+      const box = document.getElementById('videoBox');
+      if(el.classList.contains('open')){
+        box.classList.add('open-video');
+      }
+    }
+    }
+  </script>
+
+
+  <div class="container">
+    <div class="envelope" onclick="toggleEnvelope(this)">
+      <div class="letter">
+        <h3>Para ti 💖</h3>
+        <p>
+        Quiero contarte que desde la primera vez que te vi me gustaste. No fue una idea
+        que apareció con el tiempo ni algo que intentara negar. Yo ya estaba enamorada de ti,
+        mi amor. Desde el inicio sentí algo distinto, una conexión real y sincera.
+        Algo dentro de mí sabía que tú no ibas a ser pasajera en mi vida.
+        <br><br>
+        Cuando confirmé lo que sentías, fui muy feliz. Saber que la niña que me gustaba
+        también gustaba de mí marcó mi corazón para siempre. Ese fue el inicio de algo
+        increíblemente bonito.
+        <br><br>
+        Hoy cumplimos un añito. Un año de risas, sustos en Roblox, llamadas, momentos
+        hermosos y aprendizajes. A pesar de todo, aquí seguimos, eligiéndonos cada día.
+        <br><br>
+        Yo te amo tal y como eres. Amo cómo eres conmigo, amo escucharte, amo tu voz,
+        amo que sigas poniéndome nerviosa. Eres muy bonita, demasiado bonita.
+        <br><br>
+        Quiero seguir a tu lado, crecer contigo y compartir mi vida contigo.
+        Gracias por este primer año, por quedarte y por amarme.
+        Te amo muchísimo, mi amorcito 💕
+        </p>
+        
+      </div>
+    </div>
+    <div class="message">Toca el sobre, vv 🥺💌</div>
+  </div>
+
+
+  <div id="videoBox" class="video-box">
+    <iframe src="https://www.youtube.com/embed/0G3_kG5FFfQ?autoplay=1&mute=1&rel=0"
+      title="Aprender a quererte - Morat"
+      allow="autoplay; encrypted-media; picture-in-picture"
+      allowfullscreen></iframe>
+  </div>
+</body>
+</html>
